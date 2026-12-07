@@ -96,7 +96,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.release_state.outputs.action == 'promote'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: "yarn"
@@ -172,7 +172,7 @@ jobs:
 
       - name: Create or update transient draft
         if: steps.release_state.outputs.action == 'promote'
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           tag_name: ${{ steps.release_state.outputs.tag }}
           name: ExifCleaner ${{ steps.release_state.outputs.tag }}
