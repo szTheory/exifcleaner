@@ -1,5 +1,6 @@
 /* FileTable — BEM classes for table layout
-   Columns: STATUS (24px) | NAME (1fr) | TYPE (72px) | SIZE (80px) | BEFORE (88px) | AFTER (88px) */
+   Columns: STATUS (24px) | NAME (remaining) | TYPE (76px) | SIZE (128px) | BEFORE (56px) | AFTER (min 72px, content-sized)
+   Header and row tracks use separately calibrated ch values for their inherited font metrics. */
 
 .file-table {
 	display: flex;
@@ -12,22 +13,24 @@
 	position: sticky;
 	top: 0;
 	display: grid;
-	grid-template-columns: 24px 1fr 72px 80px 88px 88px;
+	/* prettier-ignore */
+	grid-template-columns: 2.50162866ch minmax(0, 1fr) 7.9218241ch 13.34201954ch 5.83713355ch minmax(7.50488599ch, max-content);
 	background: var(--ec-color-surface);
 	border-bottom: 1px solid var(--ec-color-border);
 	padding: var(--ec-space-1) var(--ec-space-4);
-	font-size: 11px;
+	font-size: inherit;
 	font-weight: var(--ec-font-weight-semibold);
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
 	color: var(--ec-color-text-secondary);
-	text-align: left;
+	text-align: start;
 	z-index: 10;
 }
 
 .file-table__header-cell {
 	padding: var(--ec-space-1) var(--ec-space-2);
-	text-align: left;
+	font-size: 11px;
+	text-align: start;
 }
 
 .file-table__sort-button {
@@ -35,12 +38,12 @@
 	background: transparent;
 	border: 0;
 	color: inherit;
-	cursor: pointer;
+	cursor: default;
 	font: inherit;
 	font-weight: inherit;
 	letter-spacing: inherit;
 	padding: 0;
-	text-align: left;
+	text-align: start;
 	text-transform: inherit;
 }
 
@@ -61,17 +64,19 @@
 
 .file-table__row {
 	display: grid;
-	grid-template-columns: 24px 1fr 72px 80px 88px 88px;
+	/* prettier-ignore */
+	grid-template-columns: 2.50162866ch minmax(0, 1fr) 7.9218241ch 13.34201954ch 5.83713355ch minmax(7.50488599ch, max-content);
 	min-height: 44px;
 	border-bottom: 1px solid var(--ec-color-border);
 	padding: 0 var(--ec-space-4);
 	align-items: center;
+	position: relative;
 	cursor: default;
 	outline-offset: -2px;
 }
 
 .file-table__row--expandable {
-	cursor: pointer;
+	cursor: default;
 }
 
 .file-table__row:hover {
@@ -120,6 +125,10 @@
 	font-size: var(--ec-font-size-body);
 }
 
+.file-table__cell--size {
+	font-size: var(--ec-font-size-small);
+}
+
 .file-table__name-stack {
 	min-width: 0;
 	width: 100%;
@@ -133,7 +142,20 @@
 	white-space: nowrap;
 }
 
+.file-table__bidi-escape {
+	font-family: var(--ec-font-family-mono);
+	font-size: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+
 .file-table__copy-disclosure {
+	color: var(--ec-color-text-secondary);
+	font-size: var(--ec-font-size-small);
+	line-height: var(--ec-line-height-normal);
+}
+
+.file-table__error-summary {
 	color: var(--ec-color-text-secondary);
 	font-size: var(--ec-font-size-small);
 	line-height: var(--ec-line-height-normal);
@@ -141,20 +163,23 @@
 
 /* Reveal icon — appears on row hover for completed files */
 .file-table__reveal {
+	position: absolute;
+	inset-inline-end: calc(var(--ec-space-4) + var(--ec-space-2));
+	top: 50%;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 24px;
 	height: 24px;
 	padding: 0;
-	margin-left: var(--ec-space-1);
+	margin-inline-start: 0;
 	border: none;
 	background: transparent;
 	color: var(--ec-color-text-secondary);
-	cursor: pointer;
+	cursor: default;
 	opacity: 0;
 	transition: opacity var(--ec-duration-fast) var(--ec-ease-out);
-	vertical-align: middle;
+	transform: translateY(-50%);
 	flex-shrink: 0;
 }
 
@@ -164,7 +189,7 @@
 }
 
 .file-table__reveal:hover {
-	color: var(--ec-color-accent);
+	color: var(--ec-color-action);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -174,7 +199,7 @@
 }
 
 .file-table__cell--muted {
-	color: var(--ec-color-muted);
+	color: var(--ec-color-text-secondary);
 }
 
 /* Row entrance animation — stagger delay set via inline style --ec-stagger-delay */

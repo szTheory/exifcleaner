@@ -1,0 +1,85 @@
+{
+	"schemaVersion": 1,
+	"rows": [
+		{
+			"file": "src/domain/accent_color.ts",
+			"literal": "#007aff",
+			"count": 1
+		},
+		{
+			"file": "src/main/window/window_background.ts",
+			"literal": "#0a2e2b",
+			"count": 1
+		},
+		{
+			"file": "src/main/window/window_background.ts",
+			"literal": "#ffffff",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/drop_zone.css",
+			"literal": "transparent",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/error_boundary.css",
+			"literal": "transparent",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/file_table.css",
+			"literal": "transparent",
+			"count": 2
+		},
+		{
+			"file": "src/renderer/styles/language_dropdown.css",
+			"literal": "rgba(0, 0, 0, 0.08)",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/language_dropdown.css",
+			"literal": "rgba(0, 0, 0, 0.3)",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/metadata_expansion.css",
+			"literal": "transparent",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/segmented_control.css",
+			"literal": "rgba(0, 0, 0, 0.1)",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/segmented_control.css",
+			"literal": "transparent",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/settings_drawer.css",
+			"literal": "rgba(0, 0, 0, 0)",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/settings_drawer.css",
+			"literal": "rgba(0, 0, 0, var(--ec-backdrop-opacity))",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/status_icon.css",
+			"literal": "transparent",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/toggle_switch.css",
+			"literal": "rgba(0, 0, 0, 0.15)",
+			"count": 1
+		},
+		{
+			"file": "src/renderer/styles/toggle_switch.css",
+			"literal": "rgba(0, 0, 0, 0.3)",
+			"count": 1
+		}
+	]
+}

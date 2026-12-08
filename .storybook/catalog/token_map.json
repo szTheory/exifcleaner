@@ -1,0 +1,524 @@
+{
+	"schemaVersion": 1,
+	"brandPin": "7629b8fcd5794df708000e49abd9a2a9402d4c7b",
+	"entries": [
+		{
+			"name": "--ec-backdrop-opacity",
+			"disposition": "keep-platform",
+			"reason": "No brand equivalent (D-04): the opacity of the overlay behind the settings drawer (0.4 light, 0.6 dark) is a platform value the book does not set. The platform values are kept, and 74-04 exempts this token from the contrast test with a written reason, so it carries no sealed entry."
+		},
+		{
+			"name": "--ec-border-status-bar",
+			"disposition": "keep-platform",
+			"reason": "No brand equivalent (D-04): the status bar border is transparent in light and the border colour in dark, and the book defines no hairline colour. The platform values are kept, and 74-04 exempts this token from the contrast test with a written reason, so it carries no sealed entry.",
+			"spec": "platform-owned.platform.border"
+		},
+		{
+			"name": "--ec-brand-clean-white",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.clean-white",
+					"hex": "#FFFFFF"
+				},
+				"dark": {
+					"token": "color.dark.clean-white",
+					"hex": "#FFFFFF"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-deep-teal",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.deep-teal",
+					"hex": "#0A2E2B"
+				},
+				"dark": {
+					"token": "color.dark.deep-teal",
+					"hex": "#0A2E2B"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-fog",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.secondary.fog",
+					"hex": "#A9C9C4"
+				},
+				"dark": {
+					"token": "color.secondary.fog",
+					"hex": "#A9C9C4"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-pewter",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.secondary.pewter",
+					"hex": "#4A625F"
+				},
+				"dark": {
+					"token": "color.secondary.pewter",
+					"hex": "#4A625F"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-rinse",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.rinse",
+					"hex": "#EEF6F5"
+				},
+				"dark": {
+					"token": "color.light.rinse",
+					"hex": "#EEF6F5"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-seafoam",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.dark.seafoam",
+					"hex": "#5EEAD4"
+				},
+				"dark": {
+					"token": "color.dark.seafoam",
+					"hex": "#5EEAD4"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-steady-teal",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.steady-teal",
+					"hex": "#0F766E"
+				},
+				"dark": {
+					"token": "color.light.steady-teal",
+					"hex": "#0F766E"
+				}
+			}
+		},
+		{
+			"name": "--ec-brand-tide",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.dark.tide",
+					"hex": "#12403C"
+				},
+				"dark": {
+					"token": "color.dark.tide",
+					"hex": "#12403C"
+				}
+			}
+		},
+		{
+			"name": "--ec-color-accent",
+			"disposition": "keep-platform",
+			"reason": "Set at runtime from the system accent: ThemeContext.tsx calls getAccentColor(), with ACCENT_COLOR_FALLBACK #007AFF at src/domain/accent_color.ts, so the accent remains platform-owned. v5.1 keeps raw accent for the toggle-on track, the light focus/drop indicators and other existing platform uses; only the dark segmented-focus outline and active drop-zone border use the separately mapped platform-indicator mix. Accent is never text. The custom ::selection rule is removed so the operating system owns selection colors.",
+			"spec": "platform-owned.platform.accent-fallback"
+		},
+		{
+			"name": "--ec-color-action",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.steady-teal",
+					"hex": "#0F766E"
+				},
+				"dark": {
+					"token": "color.dark.seafoam",
+					"hex": "#5EEAD4"
+				}
+			},
+			"spec": "platform-owned.brand.action-light"
+		},
+		{
+			"name": "--ec-color-action-hover",
+			"disposition": "derive",
+			"from": [
+				"color.light.steady-teal",
+				"color.dark.seafoam"
+			],
+			"rule": "Filled-action hover state overlay: light Steady Teal #0F766E under Deep Teal at alpha 0.08 gives #0F7069; dark Seafoam #5EEAD4 under Clean White at alpha 0.12 gives #71EDD9."
+		},
+		{
+			"name": "--ec-color-action-label",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.clean-white",
+					"hex": "#FFFFFF"
+				},
+				"dark": {
+					"token": "color.dark.deep-teal",
+					"hex": "#0A2E2B"
+				}
+			},
+			"spec": "platform-owned.brand.action-text-light"
+		},
+		{
+			"name": "--ec-color-action-pressed",
+			"disposition": "derive",
+			"from": [
+				"color.light.steady-teal",
+				"color.dark.seafoam"
+			],
+			"rule": "Pressed filled-action state applies the existing theme overlay twice: light Steady Teal resolves to #0F6B64; dark Seafoam resolves to #82EFDE."
+		},
+		{
+			"name": "--ec-color-bg",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.clean-white",
+					"hex": "#FFFFFF"
+				},
+				"dark": {
+					"token": "color.dark.deep-teal",
+					"hex": "#0A2E2B"
+				}
+			},
+			"spec": "platform-owned.brand.bg-light"
+		},
+		{
+			"name": "--ec-color-border",
+			"disposition": "keep-platform",
+			"reason": "No brand equivalent (D-04): the book defines no hairline colour. The platform values are kept, and 74-04 exempts this token from the contrast test with a written reason, so it carries no sealed entry.",
+			"spec": "platform-owned.platform.border"
+		},
+		{
+			"name": "--ec-color-cleaned",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.steady-teal",
+					"hex": "#0F766E"
+				},
+				"dark": {
+					"token": "color.dark.seafoam",
+					"hex": "#5EEAD4"
+				}
+			},
+			"spec": "platform-owned.brand.cleaned-light"
+		},
+		{
+			"name": "--ec-color-error",
+			"disposition": "keep-platform",
+			"reason": "Platform red on icons only (D-04). v5.1 changes the app value #c44536 (the same in both theme blocks, tokens.css:14 and tokens.css:92) to the platform reds per theme and moves error text to the primary text colour, which clears the error-as-text entries 74-04 seals. 74-04 seals no error-icon entry: #c44536 measures 4.56:1 on the light ground #f5f6f8, 4.16:1 on the light surface #e8ecf0, 3.72:1 on the dark ground #141416 and 3.44:1 on the dark surface #1c1c1f (floored), so the icon passes 3:1 on today's grounds in both themes.",
+			"spec": "platform-owned.platform.error-icon-light"
+		},
+		{
+			"name": "--ec-color-error-bg",
+			"disposition": "derive",
+			"aliasOf": "--ec-color-surface",
+			"from": [
+				"color.light.rinse",
+				"color.dark.tide"
+			],
+			"rule": "error rows sit on the raised surface step; the error is carried by the platform-red icon and primary-text message (D-04, D-13)"
+		},
+		{
+			"name": "--ec-color-pill-bg",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.rinse",
+					"hex": "#EEF6F5"
+				},
+				"dark": {
+					"token": "color.dark.tide",
+					"hex": "#12403C"
+				}
+			},
+			"spec": "platform-owned.brand.pill-bg-light"
+		},
+		{
+			"name": "--ec-color-pill-text",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.deep-teal",
+					"hex": "#0A2E2B"
+				},
+				"dark": {
+					"token": "color.secondary.fog",
+					"hex": "#A9C9C4"
+				}
+			},
+			"spec": "platform-owned.brand.pill-text-light"
+		},
+		{
+			"name": "--ec-color-platform-indicator",
+			"disposition": "keep-platform",
+			"reason": "The v5.1 platform-owned indicator role has no brand equivalent. Light resolves to the raw runtime --ec-color-accent. Dark resolves only to exactly color-mix(in srgb, var(--ec-color-accent) 90%, CanvasText 10%). The role has exactly two consumers: .segmented-control__segment:focus-visible outline and .drop-zone--active border; toggle-on, all other accents and every light indicator stay raw accent. Fresh real Storybook boundary probes pass at 3:1 or greater on both sides of drop and focus boundaries in both themes.",
+			"spec": "platform-owned.platform.accent-uses"
+		},
+		{
+			"name": "--ec-color-surface",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.rinse",
+					"hex": "#EEF6F5"
+				},
+				"dark": {
+					"token": "color.dark.tide",
+					"hex": "#12403C"
+				}
+			},
+			"spec": "platform-owned.brand.surface-light"
+		},
+		{
+			"name": "--ec-color-surface-hover",
+			"disposition": "derive",
+			"from": [
+				"color.light.rinse",
+				"color.dark.tide"
+			],
+			"rule": "The token values are the existing one-pass state overlay on each raised surface: Rinse under Deep Teal at alpha 0.08 gives #DCE6E5; Tide under Clean White at alpha 0.12 gives #2E5753."
+		},
+		{
+			"name": "--ec-color-surface-pressed",
+			"disposition": "derive",
+			"from": [
+				"color.light.rinse",
+				"color.dark.tide"
+			],
+			"rule": "The token values are the existing two-pass state overlay on each raised surface: Rinse under Deep Teal at alpha 0.08 gives #CBD7D6; Tide under Clean White at alpha 0.12 gives #476B68."
+		},
+		{
+			"name": "--ec-color-text",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.light.deep-teal",
+					"hex": "#0A2E2B"
+				},
+				"dark": {
+					"token": "color.dark.clean-white",
+					"hex": "#FFFFFF"
+				}
+			},
+			"spec": "platform-owned.brand.text-light"
+		},
+		{
+			"name": "--ec-color-text-secondary",
+			"disposition": "adopt",
+			"brand": {
+				"light": {
+					"token": "color.secondary.pewter",
+					"hex": "#4A625F"
+				},
+				"dark": {
+					"token": "color.secondary.fog",
+					"hex": "#A9C9C4"
+				}
+			},
+			"spec": "platform-owned.brand.text-secondary-light"
+		},
+		{
+			"name": "--ec-duration-fast",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book gives no hover, pressed or focus feedback duration; the app keeps 150ms (tokens.css:67), and the v5.1 discuss-phase decides whether the book records it.",
+			"spec": "motion.state-feedback.duration"
+		},
+		{
+			"name": "--ec-duration-normal",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book's reveal is about 200 ms and it publishes no duration token; the app keeps 200ms for settle (tokens.css:68), and the v5.1 discuss-phase decides whether the book records it.",
+			"spec": "motion.settle.duration"
+		},
+		{
+			"name": "--ec-duration-slow",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book gives no drawer duration; the app keeps 300ms for the settings drawer only (D-14, tokens.css:69), and the v5.1 discuss-phase decides whether the book records it.",
+			"spec": "motion.drawer.duration"
+		},
+		{
+			"name": "--ec-ease-out",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book asks for an ordinary ease-out and publishes no curve value; the spec uses the CSS keyword ease-out, which replaces this app cubic-bezier (D-14, tokens.css:65), and the v5.1 discuss-phase decides whether the book records the keyword.",
+			"spec": "motion.ease"
+		},
+		{
+			"name": "--ec-ease-spring",
+			"disposition": "retire",
+			"reason": "Retired (D-14): the cubic-bezier overshoots and the brand says nothing bounces in the product; its uses move to the ordinary ease-out.",
+			"spec": "motion.ease-spring"
+		},
+		{
+			"name": "--ec-font-family",
+			"disposition": "keep-platform",
+			"reason": "System sans stack (D-08, tokens.css:53): BRAND.md says that inside the app the interface keeps the system font, so ExifCleaner feels native; no font file is bundled.",
+			"spec": "type.family.sans"
+		},
+		{
+			"name": "--ec-font-family-mono",
+			"disposition": "keep-platform",
+			"reason": "System monospace stack (D-08, tokens.css:55): BRAND.md permits Geist Mono or the system monospace and the app keeps the system one; no font file is bundled.",
+			"spec": "type.family.mono"
+		},
+		{
+			"name": "--ec-font-size-body",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book's type rows are marketing-sized and set no app UI scale; the app keeps 16px for body text (D-09), and the v5.1 discuss-phase decides whether the book adopts an app scale.",
+			"spec": "type.body.size"
+		},
+		{
+			"name": "--ec-font-size-heading",
+			"disposition": "retire",
+			"reason": "Retired (D-09): declared at tokens.css:60 (24px) and read by no stylesheet or component; v5.1 reintroduces a heading size only if it needs one."
+		},
+		{
+			"name": "--ec-font-size-label",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book sets no app UI scale; today's token is 20px (tokens.css:59, read at settings_drawer.css:71), which the spec calls the title size (D-09) because the name clashes with the 12px Label role, so v5.1 renames it, and the v5.1 discuss-phase decides whether the book adopts an app scale.",
+			"spec": "type.title.size"
+		},
+		{
+			"name": "--ec-font-size-small",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book's type rows are marketing-sized and set no app UI scale; the app keeps 14px as the default UI size (D-09), and the v5.1 discuss-phase decides whether the book adopts an app scale.",
+			"spec": "type.small.size"
+		},
+		{
+			"name": "--ec-font-weight-regular",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book sets weights per role (Data 400, Label 600) and publishes no weight tokens; the app keeps regular 400 (tokens.css:61), and the v5.1 discuss-phase decides whether the book adopts weight tokens.",
+			"spec": "type.weight.regular"
+		},
+		{
+			"name": "--ec-font-weight-semibold",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The book sets weights per role (Data 400, Label 600) and publishes no weight tokens; the app keeps semibold 600 (tokens.css:62), and the v5.1 discuss-phase decides whether the book adopts weight tokens.",
+			"spec": "type.weight.semibold"
+		},
+		{
+			"name": "--ec-line-height-normal",
+			"disposition": "retire",
+			"reason": "Declared in no stylesheet: file_table.css:139 reads var(--ec-line-height-normal), so the line-height declaration is invalid at computed-value time; v5.1 replaces it with unitless --ec-line-height-* tokens (D-09).",
+			"finding": "token-map-gap|file-list-filerow--copy-mode-disclosure|line-height-token-undefined"
+		},
+		{
+			"name": "--ec-segment-index",
+			"disposition": "local",
+			"reason": "Set inline per control at SegmentedControl.tsx from the active option index; a runtime value tokens.css never declares (RTL-01)."
+		},
+		{
+			"name": "--ec-shadow-drawer",
+			"disposition": "keep-platform",
+			"reason": "No brand equivalent (D-04): the book separates surfaces by colour and gives no UI shadow value. The platform values are kept, and 74-04 exempts this token from the contrast test with a written reason, so it carries no sealed entry.",
+			"spec": "platform-owned.platform.shadow"
+		},
+		{
+			"name": "--ec-space-1",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 4px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-1"
+		},
+		{
+			"name": "--ec-space-12",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 48px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-12"
+		},
+		{
+			"name": "--ec-space-2",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 8px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-2"
+		},
+		{
+			"name": "--ec-space-3",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 12px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-3"
+		},
+		{
+			"name": "--ec-space-4",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 16px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-4"
+		},
+		{
+			"name": "--ec-space-6",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 24px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-6"
+		},
+		{
+			"name": "--ec-space-8",
+			"disposition": "propose-upstream",
+			"owner": "exifcleaner-brand, decided at the v5.1 discuss-phase",
+			"decision": "The brand book sets no app spacing (BRAND.md Layout leaves the scale to the platform); the app keeps 32px on its 4 px-base scale, and the v5.1 discuss-phase decides whether the book adopts the scale.",
+			"spec": "spacing.space-8"
+		},
+		{
+			"name": "--ec-stagger-delay",
+			"disposition": "local",
+			"reason": "Set inline per row at FileRow.tsx:119 (\"--ec-stagger-delay\": staggerIndex * 30 ms) and read at file_table.css:182 (animation-delay: var(--ec-stagger-delay, 0ms)); a runtime value that tokens.css never declares. v5.2 removes the stagger.",
+			"spec": "motion.stagger"
+		},
+		{
+			"name": "--ec-toggle-off-track",
+			"disposition": "keep-platform",
+			"reason": "Platform-owned role with no brand equivalent (D-04). Both theme blocks use exactly color-mix(in srgb, GrayText 90%, CanvasText 10%). Fresh real ToggleSwitch Off observations match independent GrayText, CanvasText and mix probes; track-to-ground, track-to-raised-surface and white-thumb ratios are all at least 3:1 in light and dark. The real opaque thumb is pinned Clean White #FFFFFF; the near-white identity mutation is rejected even when contrast still passes.",
+			"spec": "platform-owned.platform.toggle-off-track"
+		},
+		{
+			"name": "--empty-state-button-pressed-surface",
+			"disposition": "local",
+			"reason": "Component-scoped alias used by the existing EmptyState primary action: it selects --ec-color-action-pressed for the primary variant and --ec-color-surface-pressed for the secondary variant; both values remain mapped semantic roles."
+		},
+		{
+			"name": "--spacing-md",
+			"disposition": "retire",
+			"reason": "Declared nowhere: error_boundary.css and file_list.css read var(--spacing-md) and every use resolves to nothing; v5.1 maps each use onto a --ec-space-* step (D-11).",
+			"spec": "spacing.legacy-names",
+			"finding": "token-gap|ui-errorboundary--fallback|spacing-tokens-undefined"
+		},
+		{
+			"name": "--spacing-sm",
+			"disposition": "retire",
+			"reason": "Declared nowhere: error_boundary.css and file_list.css read var(--spacing-sm) and every use resolves to nothing; v5.1 maps each use onto a --ec-space-* step (D-11).",
+			"spec": "spacing.legacy-names",
+			"finding": "token-gap|ui-errorboundary--fallback|spacing-tokens-undefined"
+		},
+		{
+			"name": "--spacing-xs",
+			"disposition": "retire",
+			"reason": "Declared nowhere: error_boundary.css and file_list.css read var(--spacing-xs) and every use resolves to nothing; v5.1 maps each use onto a --ec-space-* step (D-11).",
+			"spec": "spacing.legacy-names",
+			"finding": "token-gap|ui-errorboundary--fallback|spacing-tokens-undefined"
+		}
+	]
+}

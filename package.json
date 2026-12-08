@@ -1,7 +1,7 @@
 {
 	"name": "exifcleaner",
 	"productName": "ExifCleaner",
-	"version": "4.7.0",
+	"version": "4.8.0",
 	"description": "Clean exif metadata from images, media files, and PDF documents",
 	"license": "MIT",
 	"repository": "github:szTheory/exifcleaner",
@@ -15,8 +15,8 @@
 	"scripts": {
 		"update-exiftool": "./update_exiftool.pl",
 		"postinstall": "electron-builder install-app-deps",
-		"format": "yarn prettier --write '{src,tests,scripts}/**/*.{ts,tsx,mjs,js}'",
-		"lint": "prettier --check '{src,tests,scripts}/**/*.{ts,tsx,mjs,js}'",
+		"format": "yarn prettier --write '{src,tests,scripts,.storybook}/**/*.{ts,tsx,mjs,js}'",
+		"lint": "prettier --check '{src,tests,scripts,.storybook}/**/*.{ts,tsx,mjs,js}'",
 		"start": "ELECTRON_RUN_AS_NODE= electron-vite preview",
 		"packmactest": "yarn run compile && electron-builder --dir -c.compression=store",
 		"packwin": "yarn run compile && electron-builder --windows --publish never",
@@ -29,17 +29,31 @@
 		"release": "echo 'Use GitHub Actions release workflow (workflow_dispatch) instead' && exit 1",
 		"dev": "ELECTRON_RUN_AS_NODE= electron-vite dev",
 		"dev:debug": "ELECTRON_RUN_AS_NODE= electron-vite dev --remote-debugging-port=9222",
+		"brand:fetch": "node scripts/brand_fetch.mjs",
+		"brand:update": "node scripts/brand_update.mjs",
+		"precompile": "node scripts/brand_fetch.mjs",
+		"predev": "node scripts/brand_fetch.mjs",
+		"predev:debug": "node scripts/brand_fetch.mjs",
+		"prestorybook:build": "node scripts/brand_fetch.mjs",
+		"prestorybook:dev": "node scripts/brand_fetch.mjs",
+		"pretest:storybook": "node scripts/brand_fetch.mjs",
 		"compile": "electron-vite build",
 		"typecheck": "tsc --noEmit",
 		"preview": "ELECTRON_RUN_AS_NODE= electron-vite preview",
 		"test": "vitest run",
 		"test:ci": "vitest run --reporter=verbose --reporter=json --outputFile.json=vitest-report.json",
 		"test:watch": "vitest",
+		"storybook:build": "STORYBOOK_DISABLE_TELEMETRY=true CI=true NODE_OPTIONS=--import=./.storybook/network_guard.mjs storybook build -o storybook-static --quiet",
+		"storybook:dev": "STORYBOOK_DISABLE_TELEMETRY=true CI=true NODE_OPTIONS=--import=./.storybook/network_guard.mjs storybook dev -p 6006 --no-open --no-version-updates",
+		"test:storybook": "STORYBOOK_DISABLE_TELEMETRY=true CI=true NODE_OPTIONS=--import=./.storybook/network_guard.mjs vitest run --config vitest.storybook.config.ts",
+		"visual:capture": "vitest run --config vitest.visual.config.ts",
 		"test:e2e": "playwright test --project=dev",
 		"test:smoke": "playwright test --project=smoke",
 		"test:all": "vitest run && playwright test --project=dev",
 		"i18n:write": "node scripts/i18n_resources.mjs --write",
 		"i18n:check": "node scripts/i18n_resources.mjs --check",
+		"catalog:write": "node .storybook/catalog/catalog.mjs --write",
+		"catalog:check": "node .storybook/catalog/catalog.mjs --check",
 		"docs:verify": "node scripts/verify_docs.mjs",
 		"verify:gatekeeper": "node scripts/gatekeeper_check.mjs",
 		"verify:direffect": "node scripts/dir_effect_gate.mjs",
@@ -53,6 +67,7 @@
 		"verify:native-dependency": "node scripts/exifcleaner_node_dependency_gate.mjs",
 		"verify:native-dependency:seal": "node scripts/exifcleaner_node_dependency_gate.mjs --seal",
 		"verify:release-notes": "node scripts/release_notes_gate.mjs",
+		"verify:same-layout": "node scripts/same_layout_gate.mjs --base b0b566be89886e75929a3da3edeed1497a09a299 --head HEAD",
 		"release:evidence": "node scripts/release_evidence.mjs --write",
 		"release:prepare-assets": "node scripts/release_asset_gate.mjs --write-checksums",
 		"release:finalize-notes": "node scripts/finalize_release_notes.mjs",
@@ -73,23 +88,30 @@
 		"check:deps": "madge --circular --extensions ts,tsx src/"
 	},
 	"dependencies": {
-		"exifcleaner-node": "0.4.0",
+		"exifcleaner-node": "0.5.0",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0",
 		"zod": "^3.25.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.64.1",
+		"@storybook/addon-a11y": "10.6.6",
+		"@storybook/addon-vitest": "10.6.6",
+		"@storybook/react-vite": "10.6.6",
 		"@types/node": "22.20.5",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^5.2.0",
+		"@vitest/browser": "4.1.11",
+		"@vitest/browser-playwright": "4.1.11",
 		"electron": "44.9.3",
 		"electron-builder": "26.15.3",
 		"electron-vite": "^5.0.0",
+		"js-yaml": "^4.1.0",
 		"madge": "^8.0.0",
 		"playwright": "1.64.1",
 		"prettier": "3.9.10",
+		"storybook": "10.6.6",
 		"tsx": "4.23.15",
 		"typescript": "~5.7.0",
 		"vite": "7.3.7",
@@ -98,6 +120,11 @@
 	"build": {
 		"afterSign": "./scripts/afterPack.cjs",
 		"appId": "com.exifcleaner",
+		"files": [
+			"!.brand-cache{,/**/*}",
+			"!.storybook{,/**/*}",
+			"!storybook-static*{,/**/*}"
+		],
 		"electronFuses": {
 			"runAsNode": false,
 			"enableNodeOptionsEnvironmentVariable": false,
@@ -202,6 +229,13 @@
 				"filter": [
 					"strings.json",
 					"*.png"
+				]
+			},
+			{
+				"from": ".brand-cache/ship",
+				"to": "brand",
+				"filter": [
+					"**/*"
 				]
 			}
 		]

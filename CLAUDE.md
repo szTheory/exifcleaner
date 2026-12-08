@@ -30,6 +30,9 @@ yarn build            # Build all platforms
 yarn publish          # Not part of the release flow; releases publish only through CI
 
 yarn run update-exiftool  # Update exiftool binaries (requires Perl, Linux/Mac only)
+
+yarn brand:fetch      # Fetch + verify the pinned brand zip into .brand-cache/ (runs automatically before compile/dev)
+yarn brand:update [sha]  # Re-pin brand.pin.json to a commit of szTheory/exifcleaner-brand (default: latest main)
 ```
 
 ## Debugging
@@ -182,13 +185,25 @@ A PR that bumps `package.json` version with a matching `RELEASE_NOTES.md` (the r
 4. Extracts and copies: Unix `exiftool` + `lib/` → `.resources/nix/bin/`, Windows `.exe` → `.resources/win/bin/`
 5. Flag `--cache-downloads-working-dir` preserves downloads between runs (useful for CI)
 
+### Pinned brand assets
+
+Brand files are never committed here. `brand.pin.json` pins one commit of `szTheory/exifcleaner-brand` plus the size and sha256 of its committed `exifcleaner-brand.zip` (never GitHub's generated archive). `scripts/brand_fetch.mjs` runs as `precompile`/`predev`/`predev:debug` (so `yarn build`, `yarn pack*`, `yarn dev` all run it):
+
+1. Cached zip in gitignored `.brand-cache/` matches the pin: no download (works offline).
+2. Otherwise download, then verify size and sha256. **A mismatch, unreadable zip or missing OFL licence exits non-zero and fails the build** (fail closed). A corrupt cache is discarded and only replaced by bytes that match the pin.
+3. Unpack with the built-in `scripts/brand_lib.mjs` reader (node:zlib only; zip-slip, symlink and CRC checks), then stage `brand.ship.allowlist` files plus every `assets/fonts/OFL-*.txt` into `.brand-cache/ship/`, which `build.extraResources` packages as `Resources/brand/`.
+
+`BRAND_FETCH=offline` never touches the network (cache must verify); `BRAND_FETCH=skip` does nothing (the packaged app then has no `brand/` resources; electron-builder only warns "file source doesn't exist"). `yarn brand:update` rewrites `brand.pin.json` so each brand change is one reviewable diff. The allowlist is intentionally licence-only until the UI adopts brand assets.
+
+Only the two files listed in `brand.vendored.json` may be committed under `src/renderer/assets/brand/`; the fetched cache and brand book remain uncommitted.
+
 ### Postinstall
 
 `electron-builder install-app-deps` runs after `yarn install` — rebuilds native modules for Electron's Node version.
 
 ## Code Patterns
 
-- **Exports**: Named exports only — no default exports anywhere in codebase
+- **Exports**: Named exports only in `src/` production code. Framework-mandated default exports are the only exceptions, each with a one-line comment saying so: `.storybook/main.ts`, `.storybook/vite.config.ts`, `.storybook/preview.tsx`, `vitest.storybook.config.ts`, and the CSF `meta` default export of `*.stories.tsx` files. `.storybook/config.test.ts` (`defaultExportViolations`) fails on a default export in any other `src/` file.
 - **Async**: `async`/`await` in renderer, `.finally()` for cleanup
 - **File processing**: `addFiles()` maps file paths to `Promise.all()`, each file processed sequentially (read → remove → read after) via IPC to main process exiftool
 - **DOM**: Pure native API — `createElement()`, `querySelector()`, `querySelectorAll('[i18n]')`, `classList.add/remove`, `appendChild`
