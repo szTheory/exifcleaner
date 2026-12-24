@@ -235,25 +235,25 @@ describe("exif:remove handler", () => {
 			name: "JPEG",
 			filePath: "/tmp/sample.jpg",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.jpg",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.jpg",
 		},
 		{
 			name: "JPEG alias",
 			filePath: "/tmp/sample.jpeg",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.jpeg",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.jpeg",
 		},
 		{
 			name: "mixed-case JPEG",
 			filePath: "/tmp/sample.JpG",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.JpG",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.JpG",
 		},
 		{
 			name: "PNG",
 			filePath: "/tmp/sample.png",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.png",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.png",
 		},
 		{
 			name: "copy-mode JPEG (D-11, ADP-03)",
@@ -283,13 +283,13 @@ describe("exif:remove handler", () => {
 			name: "overwrite-mode video",
 			filePath: "/tmp/sample.mp4",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.mp4",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.mp4",
 		},
 		{
 			name: "overwrite-mode audio",
 			filePath: "/tmp/sample.m4a",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.m4a",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.m4a",
 		},
 		{
 			name: "copy-mode TIFF",
@@ -301,13 +301,13 @@ describe("exif:remove handler", () => {
 			name: "overwrite-mode TIFF",
 			filePath: "/tmp/sample.tif",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.tif",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.tif",
 		},
 		{
 			name: "overwrite-mode .tiff",
 			filePath: "/tmp/sample.tiff",
 			saveAsCopy: false,
-			verifierPath: "/tmp/.sample.exifcleaner-stage-test-uuid.tiff",
+			verifierPath: "/tmp/.exifcleaner-stage-test-uuid.tiff",
 		},
 	])(
 		"uses the exact main-process port count for $name",
@@ -556,7 +556,7 @@ describe("exif:remove handler", () => {
 			expect(stripMetadata.execute).not.toHaveBeenCalled();
 			expect(outputTransaction.execute).toHaveBeenCalledTimes(1);
 			const parsed = path.parse(filePath);
-			const stage = `${parsed.dir}/.${parsed.name}.exifcleaner-stage-test-uuid${parsed.ext}`;
+			const stage = `${parsed.dir}/.exifcleaner-stage-test-uuid${parsed.ext}`;
 			expect(outputTransaction.execute).toHaveBeenCalledWith({
 				filePath,
 				generatedPath: stage,
@@ -1249,7 +1249,7 @@ describe("exif:remove handler", () => {
 		expect(outputTransaction.execute).toHaveBeenCalledWith(
 			expect.objectContaining({
 				filePath: "/dir/video.mp4",
-				generatedPath: "/dir/.video.exifcleaner-stage-test-uuid.mp4",
+				generatedPath: "/dir/.exifcleaner-stage-test-uuid.mp4",
 				commitPath: "/dir/video.mp4",
 			}),
 		);
@@ -1267,8 +1267,36 @@ describe("exif:remove handler", () => {
 		});
 	});
 
+	it("stages an overwrite of a long-named file under a short fixed-length stage name", async () => {
+		const { container, outputTransaction } = makeContainer({
+			saveAsCopy: false,
+		});
+		// A real UUID is 36 chars; the shared "test-uuid" mock would hide the
+		// NAME_MAX overflow this guards against.
+		randomUUIDMock.mockReturnValueOnce("3f9c1a2e-7b64-4d0a-9c2e-1f5a8d7b6e90");
+		setupExifHandlers({ container });
+
+		const filePath = `/dir/${"a".repeat(200)}.png`;
+		const { handler } = captureInvokeHandler("exif:remove");
+		const result = await handler(makeAuthorizedEvent(), filePath);
+
+		expect(outputTransaction.execute).toHaveBeenCalledTimes(1);
+		const request = outputTransaction.execute.mock.calls[0]?.[0] as {
+			generatedPath: string;
+		};
+		const stageBase = path.basename(request.generatedPath);
+		expect(path.dirname(request.generatedPath)).toBe("/dir");
+		expect(stageBase).toBe(
+			".exifcleaner-stage-3f9c1a2e-7b64-4d0a-9c2e-1f5a8d7b6e90.png",
+		);
+		expect(Buffer.byteLength(stageBase, "utf8")).toBeLessThanOrEqual(255);
+		expect(result).toEqual(
+			expect.objectContaining({ success: true, outputPath: filePath }),
+		);
+	});
+
 	it("returns a cleanup failure with only the exact residual path", async () => {
-		const residualPath = "/dir/.video.exifcleaner-stage-test-uuid.mp4";
+		const residualPath = "/dir/.exifcleaner-stage-test-uuid.mp4";
 		const { container, outputTransaction } = makeContainer({
 			saveAsCopy: false,
 			transactionResult: {
@@ -1314,7 +1342,7 @@ describe("exif:remove handler", () => {
 	});
 
 	it("returns a timed-out write failure with the exact residual path when one is carried", async () => {
-		const residualPath = "/dir/.video.exifcleaner-stage-test-uuid.mp4";
+		const residualPath = "/dir/.exifcleaner-stage-test-uuid.mp4";
 		const { container, outputTransaction } = makeContainer({
 			saveAsCopy: false,
 			transactionResult: {
