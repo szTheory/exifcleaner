@@ -241,9 +241,14 @@ function xattrFailureResult({
 
 function generateMediaStagePath({ filePath }: { filePath: string }): string {
 	const parsedPath = parse(filePath);
+	// The staged name must not embed the source filename: a long source name
+	// (valid up to NAME_MAX) would push the staged basename past the
+	// filesystem limit and the verified write would fail before it starts.
+	// A fixed prefix + UUID + the source extension keeps the basename short
+	// and independent of the source name length.
 	return join(
 		dirname(filePath),
-		`.${parsedPath.name}.exifcleaner-stage-${randomUUID()}${parsedPath.ext}`,
+		`.exifcleaner-stage-${randomUUID()}${parsedPath.ext}`,
 	);
 }
 
